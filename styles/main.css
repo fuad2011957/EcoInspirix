@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap');
+
+:root {
+    --eco-green: #3cb371;
+    --eco-dark: #1b3c2e;
+    --eco-light: #e6f9ec;
+    --eco-yellow: #f7e967;
+    --eco-blue: #6ec6ca;
+    --eco-accent: #b6e388;
+    --eco-bg: #f4fff8;
+}
+
+body {
+    margin: 0;
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: var(--eco-bg);
+    color: var(--eco-dark);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.eco-bg-decor {
+    position: fixed;
+    z-index: 0;
+    top: -120px;
+    left: -120px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle at 60% 40%, var(--eco-green) 0%, transparent 70%);
+    opacity: 0.18;
+    pointer-events: none;
+    animation: eco-bg-move 12s infinite alternate ease-in-out;
+}
+@keyframes eco-bg-move {
+    0% { transform: scale(1) translateY(0);}
+    100% { transform: scale(1.2) translateY(40px);}
+}
+
+.eco-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 7vw 24px 7vw;
+    background: linear-gradient(90deg, var(--eco-green) 60%, var(--eco-accent) 100%);
+    box-shadow: 0 4px 24px 0 rgba(60,179,113,0.12);
+    border-bottom-left-radius: 40px 80px;
+    border-bottom-right-radius: 80px 40px;
+    position: relative;
+    z-index: 10;
+    transition: box-shadow 0.3s, background 0.3s;
+}
+
+.eco-header:hover {
+    box-shadow: 0 8px 32px 0 rgba(60,179,113,0.25);
+    background: linear-gradient(90deg, var(--eco-accent) 0%, var(--eco-green) 100%);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--eco-dark);
+    letter-spacing: 2px;
+    user-select: none;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.08) rotate(-2deg);
+    color: var(--eco-yellow);
+    cursor: pointer;
+}
+
+nav {
+    display: flex;
+    gap: 2.5vw;
+}
+
+.eco-link {
+    color: var(--eco-dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    padding: 8px 18px;
+    border-radius: 18px;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s, top 0.2s;
+    position: relative;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+.eco-link:hover, .eco-link:active {
+    background: var(--eco-yellow);
+    color: var(--eco-green);
+    box-shadow: 0 2px 12px 0 rgba(247,233,103,0.18);
+    top: -2px;
+}
+
+.eco-hero {
+    margin: 60px auto 0 auto;
+    max-width: 700px;
+    background: rgba(255,255,255,0.93);
+    border-radius: 32px;
+    box-shadow: 0 8px 32px 0 rgba(60,179,113,0.10);
+    padding: 64px 36px 48px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.eco-trash-can {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 60px;
+}
+
+.eco-hero h1 {
+    font-size: 3.2rem;
+    color: var(--eco-green);
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(60,179,113,0.10);
+    position: relative;
+    z-index: 2;
+}
+
+.eco-hero p {
+    font-size: 1.25rem;
+    color: var(--eco-dark);
+    margin-bottom: 32px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+}
+
+.eco-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--eco-green) 60%, var(--eco-yellow) 100%);
+    color: var(--eco-dark);
+    font-weight: 700;
+    font-size: 1.2rem;
+    padding: 16px 38px;
+    border-radius: 32px;
+    text-decoration: none;
+    box-shadow: 0 4px 24px 0 rgba(60,179,113,0.15);
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.eco-btn:hover, .eco-btn:active {
+    background: linear-gradient(90deg, var(--eco-yellow) 0%, var(--eco-green) 100%);
+    color: var(--eco-dark);
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 8px 32px 0 rgba(60,179,113,0.22);
+}
+
+.eco-leaf {
+    position: absolute;
+    left: -60px;
+    top: 40px;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle at 60% 40%, var(--eco-green) 0%, var(--eco-accent) 100%);
+    border-radius: 60% 40% 60% 40% / 40% 60% 40% 60%;
+    opacity: 0.18;
+    z-index: 1;
+    animation: leaf-float 7s infinite alternate ease-in-out;
+}
+@keyframes leaf-float {
+    0% { transform: rotate(-10deg) scale(1);}
+    100% { transform: rotate(8deg) scale(1.08);}
+}
+
+.eco-footer {
+    background-color: #1b5e20; /* тёмно-зелёный */
+    color: #fff;
+    padding: 15px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.eco-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.eco-left {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 14px;
+}
+
+.eco-social a {
+    margin: 0 8px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.eco-social img {
+    width: 28px;
+    height: 28px;
+    filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%);
+    transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.eco-social a:hover img {
+    filter: invert(63%) sepia(85%) saturate(500%) hue-rotate(65deg) brightness(95%);
+    transform: scale(1.15);
+}
+
+.eco-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 7vw 24px 7vw;
+}
+
+.eco-content-item {
+    flex: 1;
+    padding: 24px;
+    background: rgba(255,255,255,0.93);
+    border-radius: 32px;
+}
+
+
+
+@media (max-width: 700px) {
+    .eco-header, .eco-footer {
+        padding-left: 4vw;
+        padding-right: 4vw;
+        border-radius: 0;
+    }
+    .eco-hero {
+        padding: 28px 10px 24px 10px;
+    }
+    .eco-hero h1 {
+        font-size: 2.1rem;
+    }
+    .eco-leaf {
+        width: 150px;
+        height: 150px;
+        left: -40px;
+        top: 20px;
+    }
+
+    .eco-content {
+        flex-direction: column;
+    }
+    .eco-content-item {
+        width: 100%;
+    }
+    .eco-content-item:not(:last-child) {
+        margin-bottom: 24px;
+    }
+
+    .logo{
+        font-size: 1.5rem;
+    }
+}
